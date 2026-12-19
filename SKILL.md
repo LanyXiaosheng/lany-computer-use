@@ -1,7 +1,7 @@
 ---
 name: lany-computer-use
 description: >-
-  Drives the GUI of a local app window in the background through `lany computer`,
+  Drives the GUI of a local app window in the background through `orca computer`,
   without bringing it forward or taking the user's keyboard and pointer where the
   platform allows: accessibility tree, clicks, typing, menus, dialogs, and screenshots
   in native apps and external browser windows (Chrome, Edge, Safari) or webviews.
@@ -18,14 +18,14 @@ This discovery stub loads the version-matched guide from the Lany Agent executab
 
 Choose the executable once and reuse it for every later command:
 
-- If the `LANY_CLI_COMMAND` environment variable is set, use its value. Lany Agent exports it
-  in sessions it starts when it knows their executable, such as WSL terminals and agent
-  chats.
-- Otherwise, in a dev checkout whose session exposes `LANY_DEV_REPO_ROOT`, use `lany-dev`.
-- Otherwise, on Linux outside a Lany Agent-managed terminal, use `lany-ide`. Never run bare
-  `lany` there — outside Lany Agent's terminals it normally resolves to the
-  GNOME Orca screen reader (`/usr/bin/orca`) and starts speech on the user's machine.
-- Otherwise, use `lany`.
+- If the `ORCA_CLI_COMMAND` environment variable is set, use its value.
+  Lany Agent exports it in sessions it starts when it knows their executable, such as WSL
+  terminals and agent chats.
+- Otherwise, in a dev checkout whose session exposes `ORCA_DEV_REPO_ROOT`, use `orca-dev`.
+- Otherwise, on Linux outside a Lany Agent-managed terminal, use `orca-ide`. Never run bare `orca` there — outside Lany Agent's
+  terminals it normally resolves to the GNOME Orca screen reader (`/usr/bin/orca`) and starts
+  speech on the user's machine. Only run bare `lany` when it is Lany Agent's CLI.
+- Otherwise, use `lany` when the installed Lany Agent provides it; otherwise use `orca`.
 
 Below, `LANY` is a placeholder for the executable you resolved. Substitute it before
 running anything; do not create a shell variable or run `LANY` literally. This works the
@@ -33,10 +33,11 @@ same way in POSIX shells, PowerShell, and cmd.exe.
 
 If the selected executable cannot run, report its exact error and stop. Do not fall through
 to another executable, which could silently target a different Lany Agent build. Exception: on
-Windows, when `LANY_CLI_COMMAND` or `LANY_TERMINAL_HANDLE` is set (Lany Agent supplied the
-executable), a sandboxed shell that reports it as not recognized or access denied before
-Lany Agent itself runs cannot read Lany Agent's install. Re-run that command, and later Lany Agent commands,
-with escalated permissions before giving up.
+Windows, when `ORCA_CLI_COMMAND` or `ORCA_TERMINAL_HANDLE` is set (Lany Agent
+supplied the executable), a sandboxed shell that
+reports it as not recognized or access denied before Lany Agent itself runs cannot read Lany
+Agent's install. Re-run that command, and later Lany Agent commands, with escalated permissions
+before giving up.
 
 ## Load the version-matched guide before running Lany Agent commands
 
